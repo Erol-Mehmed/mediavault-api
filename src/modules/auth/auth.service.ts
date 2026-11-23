@@ -237,7 +237,8 @@ export class AuthService {
       expires_at: this.getPasswordResetExpiresAt(),
     });
 
-    const resetUrl = `http://localhost:3000/reset-password?token=${token}`;
+    const frontendUrl = process.env.FRONTEND_URL?.replace(/\/$/, '');
+    const resetUrl = `${frontendUrl}/reset-password?token=${token}`;
 
     await this.emailService.sendEmail(
       user.email,
