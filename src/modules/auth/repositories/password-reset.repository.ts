@@ -24,21 +24,6 @@ export class PasswordResetRepository {
     return rows[0];
   }
 
-  async findValidToken(tokenHash: string): Promise<PasswordResetToken | null> {
-    const sql = `SELECT * FROM password_reset_tokens WHERE token_hash = ? AND used_at IS Null AND expires_at > NOW()`;
-
-    const { rows } = await this.knexService.knex.raw<{
-      rows: PasswordResetToken[];
-    }>(sql, [tokenHash]);
-
-    return rows[0] || null;
-  }
-
-  async markAsUsed(tokenId: string, trex: Knex.Transaction): Promise<void> {
-    const markResetTokenAsUsedSql = `UPDATE password_reset_tokens SET used_at = NOW() WHERE id = ? AND used_at IS NULL`;
-    await trex.raw(markResetTokenAsUsedSql, [tokenId]);
-  }
-
   async consumeValidToken(
     tokenHash: string,
     trx: Knex.Transaction,
