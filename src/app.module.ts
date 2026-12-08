@@ -5,6 +5,7 @@ import { UsersModule } from './modules/users/users.module';
 import { AuthModule } from './modules/auth/auth.module';
 import config from './config';
 import { envValidationSchema } from './common/config/env.validation';
+import { AppReviewsModule } from './modules/app-reviews/app-reviews.module';
 
 @Module({
   imports: [
@@ -16,6 +17,7 @@ import { envValidationSchema } from './common/config/env.validation';
     MediaModule,
     UsersModule,
     AuthModule,
+    AppReviewsModule,
   ],
 })
 export class AppModule {}
