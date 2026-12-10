@@ -3,6 +3,7 @@ import { UsersRepository } from './users.repository';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UserAlreadyExistsError } from '../../common/errors/user-already-exists.error';
 import { RegisterResponse } from './types/register-response';
+import User from './users.model';
 
 @Injectable()
 export class UsersService {
@@ -20,11 +21,11 @@ export class UsersService {
     }
   }
 
-  getAll() {
+  getAll(): Promise<User[]> {
     return this.usersRepository.getAll();
   }
 
-  findByEmail(email: string) {
+  findByEmail(email: string): Promise<User> {
     return this.usersRepository.findByEmail(email);
   }
 }

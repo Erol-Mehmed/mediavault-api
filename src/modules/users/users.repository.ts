@@ -47,7 +47,7 @@ export class UsersRepository {
     return rows;
   }
 
-  async findByEmail(email: string) {
+  async findByEmail(email: string): Promise<User> {
     const sql = `SELECT * FROM users WHERE email = ?`;
     const { rows } = await this.knexService.knex.raw<{ rows: User[] }>(sql, [
       email,

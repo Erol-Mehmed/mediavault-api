@@ -3,6 +3,7 @@ import { UsersService } from './users.service';
 import { CreateUserDto } from './dto/create-user.dto';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth-guard';
 import { RegisterResponse } from './types/register-response';
+import User from './users.model';
 
 @Controller('users')
 export class UsersController {
@@ -15,7 +16,7 @@ export class UsersController {
 
   @UseGuards(JwtAuthGuard)
   @Get()
-  getALL() {
+  getALL(): Promise<User[]> {
     return this.usersService.getAll();
   }
 }

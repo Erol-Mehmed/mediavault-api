@@ -9,12 +9,13 @@ import { CreateMediaData } from './types/create-media-data.type';
 import { UpdateMediaDto } from './dto/update-media.dto';
 import { UpdateMediaData } from './types/update-media-data.type';
 import { cleanUpdate } from '../../common/utils/clean-update-util';
+import Media from './media.model';
 
 @Injectable()
 export class MediaService {
   constructor(private readonly mediaRepository: MediaRepository) {}
 
-  async create(userId: string, dto: CreateMediaDto) {
+  async create(userId: string, dto: CreateMediaDto): Promise<Media> {
     const mediaData: CreateMediaData = {
       user_id: userId,
 
@@ -45,7 +46,11 @@ export class MediaService {
     return this.mediaRepository.create(mediaData);
   }
 
-  async update(userId: string, id: string, dto: UpdateMediaDto) {
+  async update(
+    userId: string,
+    id: string,
+    dto: UpdateMediaDto,
+  ): Promise<Media> {
     const updateData: UpdateMediaData = cleanUpdate(dto);
 
     if (!Object.keys(updateData).length) {
@@ -61,7 +66,7 @@ export class MediaService {
     return result;
   }
 
-  async remove(userId: string, id: string) {
+  async remove(userId: string, id: string): Promise<Media> {
     const result = await this.mediaRepository.remove(userId, id);
 
     if (!result) {
@@ -71,11 +76,11 @@ export class MediaService {
     return result;
   }
 
-  getAll(userId: string) {
+  getAll(userId: string): Promise<Media[]> {
     return this.mediaRepository.getAll(userId);
   }
 
-  async getOne(userId: string, id: string) {
+  async getOne(userId: string, id: string): Promise<Media> {
     const media = await this.mediaRepository.getOne(userId, id);
 
     if (!media) {
