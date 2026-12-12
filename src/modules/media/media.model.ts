@@ -1,10 +1,9 @@
 export type MediaType =
-  | 'movie'
-  | 'tv'
-  | 'anime'
-  | 'book'
-  | 'game'
-  | 'documentary';
+  | 'movie' // Feature films, short films, animated movies, documentaries, etc.
+  | 'tv' // TV series, miniseries, anime series, and other episodic shows.
+  | 'book' // Novels, biographies, autobiographies, non-fiction, textbooks, etc.
+  | 'comic' // Comics, manga, manhwa, manhua, and graphic novels.
+  | 'game'; // Video games across PC, consoles, and other gaming platforms.
 
 export default interface Media {
   id: string;
