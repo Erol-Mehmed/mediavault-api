@@ -2,6 +2,7 @@ import { Injectable } from '@nestjs/common';
 import { KnexService } from '../../common/database/knex.service';
 import Media from './media.model';
 import { CreateMediaData } from './types/create-media-data.type';
+import { MediaStats, MediaStatsRaw } from './types/media-stats-data.type';
 
 @Injectable()
 export class MediaRepository {
@@ -97,5 +98,17 @@ export class MediaRepository {
     }>(sql, [userId, id]);
 
     return rows[0] ?? null;
+  }
+
+  async getMediaStats(): Promise<MediaStats[]> {
+    const sql = `SELECT media_type, COUNT(*) AS count FROM media GROUP BY media_type`;
+    const { rows } = await this.knexService.knex.raw<{
+      rows: MediaStatsRaw[];
+    }>(sql);
+
+    return rows.map((row) => ({
+      media_type: row.media_type,
+      count: Number(row.count),
+    }));
   }
 }

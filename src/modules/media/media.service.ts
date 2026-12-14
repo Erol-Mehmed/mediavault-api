@@ -10,6 +10,7 @@ import { UpdateMediaDto } from './dto/update-media.dto';
 import { UpdateMediaData } from './types/update-media-data.type';
 import { cleanUpdate } from '../../common/utils/clean-update-util';
 import Media from './media.model';
+import { MediaStats } from './types/media-stats-data.type';
 
 @Injectable()
 export class MediaService {
@@ -88,5 +89,9 @@ export class MediaService {
     }
 
     return media;
+  }
+
+  async getMediaStats(): Promise<MediaStats[]> {
+    return this.mediaRepository.getMediaStats();
   }
 }

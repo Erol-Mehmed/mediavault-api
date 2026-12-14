@@ -56,6 +56,11 @@ export class MediaController {
     return this.mediaService.getAll(user.userId);
   }
 
+  @Get('stats')
+  getMediaStats() {
+    return this.mediaService.getMediaStats();
+  }
+
   @UseGuards(JwtAuthGuard)
   @Get(':id')
   getOne(
