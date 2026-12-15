@@ -1,6 +1,6 @@
 # MediaVault API
 
-Backend API for MediaVault — a media tracking system for movies, TV shows, anime, games, and more.
+Backend API for MediaVault — a media tracking system for movies, TV shows, books, comics, and games.
 
 ## Tech Stack
 - NestJS

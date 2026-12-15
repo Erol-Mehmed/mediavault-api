@@ -12,7 +12,7 @@ import {
 import type { MediaType } from '../media.model';
 
 export class CreateMediaDto {
-  @IsIn(['movie', 'tv', 'anime', 'book', 'game', 'documentary'])
+  @IsIn(['movie', 'tv', 'book', 'comic', 'game'])
   media_type: MediaType;
 
   @IsString()
